@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalDrop — Free High-Speed Wi-Fi File &amp; Media Share for Windows</title>
+  <meta name="description" content="Download LocalDrop for free on Windows. Transfer photos, 4K videos, and files from your iPad, iPhone, or Android directly over your local Wi-Fi — no cables, no iTunes, no cloud." />
+  <meta property="og:title" content="LocalDrop — AirDrop Speed from iPad to Windows" />
+  <meta property="og:description" content="Free local Wi-Fi photo, video, and file sharing for Windows. Zero cloud, zero ads, instant duplicate skip, and zero-byte upload protection." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/icon.png" />
+  <meta name="theme-color" content="#080d1a" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <style>
+    :root {
+      --bg: #080d1a;
+      --bg-2: #0d1528;
+      --card: rgba(17, 26, 46, 0.78);
+      --card-solid: #111a2e;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hi: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --radius: 20px;
+      --shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 520px at 18% -5%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(760px 460px at 88% 8%, rgba(99, 102, 241, 0.18), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 13, 26, 0.72);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 13px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, filter 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { border-color: var(--border-hi); background: rgba(255, 255, 255, 0.09); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.28);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      filter: brightness(1.07);
+    }
+    .btn-sm { padding: 9px 16px; font-size: 0.88rem; border-radius: 11px; }
+    .btn-lg { padding: 15px 28px; font-size: 1.03rem; border-radius: 15px; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 48px 0 36px; text-align: center; }
+      .hero-actions, .trust-row { justify-content: center; }
+      .hero p.lead { margin-left: auto; margin-right: auto; }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      margin-bottom: 18px;
+    }
+    .badge .dot {
+      width: 7px; height: 7px; border-radius: 999px; background: var(--green);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.2rem, 4.6vw, 3.55rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+    .grad-text {
+      background: linear-gradient(120deg, #7dd3fc, #38bdf8 40%, #818cf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p.lead {
+      margin: 0 0 28px;
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .download-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .download-meta strong { color: var(--text); }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .trust-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-row svg { color: var(--green); }
+
+    /* App Window Mockup */
+    .mockup-wrap {
+      position: relative;
+    }
+    .mockup-glow {
+      position: absolute;
+      inset: -24px;
+      background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.1) 50%, transparent 72%);
+      filter: blur(22px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .app-win {
+      position: relative;
+      z-index: 1;
+      background: #0b1120;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      text-align: left;
+    }
+    .win-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots i { width: 10px; height: 10px; border-radius: 999px; display: block; background: rgba(148, 163, 184, 0.35); }
+    .win-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .mock-wifi {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(16, 46, 42, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .mock-wifi-left { display: flex; align-items: center; gap: 8px; }
+    .mock-wifi-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--green); }
+    .mock-wifi-meta { color: #a7f3d0; font-size: 0.75rem; font-weight: 600; }
+
+    .mock-card {
+      background: #111a2e;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .mock-label { font-size: 0.67rem; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+    .mock-url { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.02rem; font-weight: 700; margin-bottom: 10px; }
+    .mock-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mock-btn {
+      font-size: 0.73rem; font-weight: 700; padding: 6px 10px; border-radius: 8px;
+      background: #16223a; border: 1px solid var(--border); color: var(--text);
+    }
+    .mock-btn.pri { background: linear-gradient(135deg, #0ea5e9, #6366f1); border: none; color: #fff; }
+    .mock-qr {
+      background: #fff;
+      padding: 8px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+    }
+    .mock-folder {
+      background: #111a2e;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+    .mock-folder-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.82rem; }
+    .mock-folder-path { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+    .mock-progress {
+      height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; margin-top: 6px;
+    }
+    .mock-progress > div {
+      height: 100%; width: 78%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      animation: pulseBar 3.2s ease-in-out infinite;
+    }
+    @keyframes pulseBar {
+      0%, 100% { width: 64%; }
+      50% { width: 92%; }
+    }
+    .mock-stats { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 42px; }
+    .sec-eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .sec-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      letter-spacing: -0.025em;
+    }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } }
+
+    .f-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .f-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+    .f-icon {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      color: var(--accent);
+      display: grid; place-items: center;
+      margin-bottom: 14px;
+    }
+    .f-card h3 { margin: 0 0 8px; font-size: 1.08rem; letter-spacing: -0.01em; }
+    .f-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 780px) { .steps { grid-template-columns: 1fr; } }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-weight: 800; font-size: 0.95rem;
+      display: grid; place-items: center;
+      margin-bottom: 14px;
+    }
+    .step-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    /* Download Card */
+    .dl-panel {
+      background: linear-gradient(145deg, rgba(17, 26, 46, 0.95), rgba(13, 21, 40, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 640px) { .dl-panel { padding: 24px 18px; } }
+    .dl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 26px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dl-top h2 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.02em; }
+    .dl-top p { margin: 0; color: var(--muted); }
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 720px) { .req-grid { grid-template-columns: 1fr; } }
+    .req-box {
+      background: rgba(8, 13, 26, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .req-box h4 { margin: 0 0 8px; font-size: 0.92rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .req-box ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    .req-box li { margin-bottom: 5px; }
+    .req-box a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(8, 13, 26, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-top: 10px;
+    }
+    .code-row code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .note-box {
+      margin-top: 16px;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      color: #fde68a;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.88rem;
+    }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 20px;
+    }
+    details[open] { border-color: var(--border-hi); }
+    summary {
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.3rem; color: var(--accent); font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 0.94rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 42px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/icon.png" alt="LocalDrop icon" />
+        <span>LocalDrop</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/dark232005/localdrop" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="downloads/LocalDrop-Windows-v1.0.zip" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Free Download</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <div class="badge"><span class="dot"></span> 100% Free &amp; Open Source · Windows v1.0.0</div>
+        <h1>Share photos &amp; videos from <span class="grad-text">iPad to Windows</span> at Wi-Fi speed.</h1>
+        <p class="lead">
+          Skip USB cables, iTunes, and slow cloud uploads. LocalDrop turns your Windows PC into a fast local media server with a QR code, live Wi-Fi indicator, smart duplicate skipping, and zero-byte upload protection.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="downloads/LocalDrop-Windows-v1.0.zip" download>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download for Windows</span>
+          </a>
+          <a class="btn btn-lg" href="#how-it-works">See How It Works</a>
+        </div>
+
+        <div class="download-meta">
+          <strong>LocalDrop-Windows-v1.0.zip</strong> · 596 KB · Windows 10/11 (64-bit) · Requires <a href="https://nodejs.org/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Node.js 18+</a>
+        </div>
+
+        <div class="trust-row">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> No cloud or internet</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Works with Safari</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Zero ads or tracking</span>
+        </div>
+      </div>
+
+      <div class="mockup-wrap" aria-label="LocalDrop Windows app preview">
+        <div class="mockup-glow"></div>
+        <div class="app-win">
+          <div class="win-bar">
+            <span>LocalDrop — Local Media &amp; File Share</span>
+            <div class="win-dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="win-body">
+            <div class="mock-wifi">
+              <div class="mock-wifi-left">
+                <span class="mock-wifi-dot"></span>
+                <span>Wi-Fi: HomeNetwork-5G</span>
+              </div>
+              <span class="mock-wifi-meta">5 GHz · Signal 92%</span>
+            </div>
+
+            <div class="mock-card">
+              <div>
+                <div class="mock-label">Open on your iPad (same Wi-Fi)</div>
+                <div class="mock-url">http://192.168.1.42:8080</div>
+                <div class="mock-pills">
+                  <span class="mock-btn pri">Copy Link</span>
+                  <span class="mock-btn">Open App Window</span>
+                  <span class="mock-btn">Browser</span>
+                </div>
+              </div>
+              <div class="mock-qr" aria-hidden="true">
+                <svg viewBox="0 0 29 29" width="80" height="80" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="29" height="29" fill="#fff"/>
+                  <g fill="#0f172a">
+                    <path d="M1,1h7v7h-7zM2,2v5h5v-5zM3,3h3v3h-3z"/>
+                    <path d="M21,1h7v7h-7zM22,2v5h5v-5zM23,3h3v3h-3z"/>
+                    <path d="M1,21h7v7h-7zM2,22v5h5v-5zM3,23h3v3h-3z"/>
+                    <rect x="10" y="2" width="2" height="2"/><rect x="14" y="2" width="2" height="4"/>
+                    <rect x="17" y="4" width="2" height="2"/><rect x="10" y="6" width="3" height="2"/>
+                    <rect x="2" y="10" width="2" height="3"/><rect x="6" y="10" width="4" height="2"/>
+                    <rect x="12" y="10" width="3" height="3"/><rect x="17" y="10" width="2" height="2"/>
+                    <rect x="21" y="10" width="3" height="2"/><rect x="26" y="10" width="2" height="4"/>
+                    <rect x="4" y="14" width="3" height="2"/><rect x="9" y="14" width="2" height="4"/>
+                    <rect x="13" y="15" width="4" height="2"/><rect x="19" y="14" width="3" height="3"/>
+                    <rect x="24" y="16" width="3" height="2"/><rect x="2" y="17" width="4" height="2"/>
+                    <rect x="10" y="20" width="3" height="2"/><rect x="15" y="19" width="2" height="4"/>
+                    <rect x="19" y="20" width="4" height="2"/><rect x="25" y="20" width="3" height="3"/>
+                    <rect x="10" y="24" width="2" height="3"/><rect x="14" y="25" width="4" height="2"/>
+                    <rect x="20" y="24" width="2" height="3"/><rect x="24" y="25" width="4" height="2"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="mock-folder">
+              <div class="mock-folder-top">
+                <span class="mock-folder-path">Downloads\LocalDrop</span>
+                <span style="color:var(--green);font-weight:700;font-size:0.76rem;">● Running</span>
+              </div>
+              <div class="mock-stats">
+                <span>1,437 files · 31.66 GB · 0 errors</span>
+                <span>Skip existing: ON</span>
+              </div>
+              <div class="mock-progress"><div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Built for real-world transfers</div>
+        <h2>Everything USB &amp; iTunes get wrong — fixed.</h2>
+        <p>Engineered for huge iPad photo libraries and multi-gigabyte 4K videos over home Wi-Fi.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="f-card">
+          <div class="f-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
+          <h3>Live Wi-Fi Network Banner</h3>
+          <p>Always shows your exact connected Wi-Fi name, 5 GHz / 2.4 GHz band, and signal strength right at the top of both the Windows app and web UI.</p>
+        </article>
+
+        <article class="f-card">
+          <div class="f-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Peak Local Wi-Fi Speeds</h3>
+          <p>Streams straight to disk with 1 MB buffers, TCP_NODELAY, and smart parallel uploads — 4 concurrent for photos, 2 for large 4K videos.</p>
+        </article>
+
+        <article class="f-card">
+          <div class="f-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h3>Zero-Byte &amp; Integrity Guard</h3>
+          <p>When iPad Safari drops a file mid-batch, LocalDrop blocks 0-byte or size-mismatched uploads automatically and logs every event to <code>uploads.log</code>.</p>
+        </article>
+
+        <article class="f-card">
+          <div class="f-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </div>
+          <h3>Instant "Select All" Dedup</h3>
+          <p>Re-upload your whole camera roll anytime. Already-saved files are skipped in milliseconds with 0 bytes transferred over Wi-Fi.</p>
+        </article>
+
+        <article class="f-card">
+          <div class="f-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg>
+          </div>
+          <h3>QR Code Pairing &amp; Video Player</h3>
+          <p>Point your iPad Camera to open immediately. Watch uploaded `.mp4` and `.mov` videos smoothly in Safari with HTTP Range seeking.</p>
+        </article>
+
+        <article class="f-card">
+          <div class="f-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Tiny Native Windows App</h3>
+          <p>53 KB native EXE — no Electron bloat. Lives cleanly in your system tray, lets you pick any save folder, and supports Start with Windows.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">3 simple steps</div>
+        <h2>Up and sharing in under a minute.</h2>
+        <p>No account, no pairing codes, no app to install on your iPad or phone.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Extract &amp; run on Windows</h3>
+          <p>Unzip <strong>LocalDrop-Windows-v1.0.zip</strong> anywhere and open <strong>LocalDrop.exe</strong>. Your Wi-Fi name and local link appear instantly.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Scan the QR code</h3>
+          <p>On your iPad, iPhone, or Android connected to the same Wi-Fi, scan the QR code with your Camera to open LocalDrop in your browser.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Transfer at full speed</h3>
+          <p>Tap <strong>Photos &amp; Videos</strong> or <strong>Any File</strong>. Files save straight to your chosen folder on Windows — or drop files in to send them back.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="container">
+      <div class="dl-panel">
+        <div class="dl-top">
+          <div>
+            <h2>Download LocalDrop for Windows</h2>
+            <p>Portable ZIP · Version <strong>1.0.0</strong> · <strong>596 KB</strong> · Free forever (MIT License)</p>
+          </div>
+          <a class="btn btn-primary btn-lg" href="downloads/LocalDrop-Windows-v1.0.zip" download>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download ZIP (596 KB)</span>
+          </a>
+        </div>
+
+        <div class="req-grid">
+          <div class="req-box">
+            <h4>System Requirements</h4>
+            <ul>
+              <li>Windows 10 or Windows 11 (64-bit)</li>
+              <li><a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js 18+</a> (LTS recommended)</li>
+              <li>PC &amp; iPad/phone on the same Wi-Fi network</li>
+              <li>Any modern browser on mobile (Safari, Chrome)</li>
+            </ul>
+          </div>
+          <div class="req-box">
+            <h4>What's Included</h4>
+            <ul>
+              <li><strong>LocalDrop.exe</strong> — native Windows tray app</li>
+              <li><strong>server.js</strong> &amp; web UI (offline QR included)</li>
+              <li><strong>start.bat</strong> launcher, <strong>README.txt</strong>, MIT <strong>LICENSE</strong></li>
+              <li>Default save folder: <code>Downloads\LocalDrop</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="font-size:0.84rem;color:var(--muted);font-weight:700;margin-top:12px;">SHA-256 CHECKSUM</div>
+        <div class="code-row">
+          <code id="sha256">911BD3197F08458F051771DAEBC4FF79AF1E4F49DFC1A01A072A8915F1D890FD</code>
+          <button class="btn btn-sm" type="button" data-copy="sha256">Copy</button>
+        </div>
+
+        <div style="font-size:0.84rem;color:var(--muted);font-weight:700;margin-top:14px;">IF WINDOWS FIREWALL BLOCKS YOUR IPAD (POWERSHELL AS ADMIN)</div>
+        <div class="code-row">
+          <code id="fwCmd">New-NetFirewallRule -DisplayName "LocalDrop (TCP 8080)" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow</code>
+          <button class="btn btn-sm" type="button" data-copy="fwCmd">Copy</button>
+        </div>
+
+        <div class="note-box">
+          <strong>Windows SmartScreen note:</strong> Because LocalDrop is a free, unsigned indie app, Windows may show <em>"Windows protected your PC"</em> on first launch. Click <strong>More info → Run anyway</strong> to open it.
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">FAQ</div>
+        <h2>Quick answers.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is LocalDrop really free?</summary>
+          <p>Yes — 100% free with no ads, no accounts, no file size limits, and no subscriptions. Released under the MIT License.</p>
+        </details>
+        <details>
+          <summary>Do my photos or videos go through the internet?</summary>
+          <p>Never. Everything travels directly between your iPad/phone and Windows PC over your own Wi-Fi router. It even works with your internet disconnected.</p>
+        </details>
+        <details>
+          <summary>Does it work with iPhone and Android too?</summary>
+          <p>Yes. Any device with a web browser on the same Wi-Fi network can upload, browse, stream videos, and download files — no app installation needed.</p>
+        </details>
+        <details>
+          <summary>What happens if I select all my photos again?</summary>
+          <p>With <strong>Skip existing files</strong> enabled (ON by default), LocalDrop checks existing filenames in milliseconds and skips already-saved files without re-uploading them.</p>
+        </details>
+        <details>
+          <summary>Why does iPad Safari sometimes need smaller batches?</summary>
+          <p>iPadOS Safari can evict temporary file blobs during massive 900+ file selections. LocalDrop protects you by rejecting 0-byte or incomplete uploads and logging failures — uploading in batches of ~150–250 keeps transfers rock solid.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="assets/icon.png" alt="" width="24" height="24" style="border-radius:6px;" />
+        <span><strong>LocalDrop</strong> · Free local Wi-Fi file sharing for Windows</span>
+      </div>
+      <div>MIT License · Files never leave your local network · <a href="https://github.com/dark232005/localdrop" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">GitHub</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    let timer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = document.getElementById(btn.dataset.copy).textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Copied to clipboard!');
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Copied to clipboard!');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

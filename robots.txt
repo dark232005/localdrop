@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dark232005.github.io/localdrop/sitemap.xml

@@ -3,8 +3,8 @@
 A **free, open-source AirDrop alternative for Windows 10/11**. Transfer photos, 4K videos, and any files between your **iPad, iPhone, Android, and Windows PC** over local Wi-Fi — **no USB cables, no iTunes, no cloud limits, and no ads**.
 
 ## Download
-- **Website:** https://dark232005.github.io/localdrop/
-- **Direct ZIP (Windows v1.0.0, 596 KB):** https://dark232005.github.io/localdrop/downloads/LocalDrop-Windows-v1.0.zip
+- **Website:** https://droplocal.online/
+- **Direct ZIP (Windows v1.0.0, 596 KB):** https://droplocal.online/downloads/LocalDrop-Windows-v1.0.zip
 - **GitHub Releases:** https://github.com/dark232005/localdrop/releases
 
 ## Key Features

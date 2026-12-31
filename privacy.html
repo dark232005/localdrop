@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — DropLocal / LocalDrop (Xevora Digital)</title>
+  <meta name="description" content="Privacy Policy for DropLocal (LocalDrop) by Xevora Digital. 100% local Wi-Fi file sharing — zero cloud, zero tracking, zero data collection." />
+  <link rel="canonical" href="https://droplocal.online/privacy.html" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <meta name="theme-color" content="#090d16" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #0d1320;
+      --line: #1e293b;
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      padding: 16px 24px;
+    }
+    .topbar a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 10px 0 8px;
+      font-size: 2.1rem;
+      letter-spacing: -0.03em;
+    }
+    .meta {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 1.18rem;
+      margin: 28px 0 8px;
+      color: var(--text);
+    }
+    p, li { color: var(--text-2); font-size: 0.96rem; }
+    a { color: var(--accent); }
+    .box {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="https://droplocal.online/">
+      <img src="assets/icon.png" alt="DropLocal" width="26" height="26" style="border-radius:6px;" />
+      <span>DropLocal</span>
+    </a>
+  </header>
+
+  <main class="wrap">
+    <span class="kicker">Legal &amp; Privacy</span>
+    <h1>Privacy Policy</h1>
+    <div class="meta">Effective Date: December 31, 2026 &nbsp;&middot;&nbsp; Product: DropLocal / LocalDrop &nbsp;&middot;&nbsp; Publisher: Xevora Digital</div>
+
+    <div class="box">
+      <strong>Short version:</strong> DropLocal does <strong>not</strong> collect, store, transmit, sell, or share any personal data. All file transfers happen strictly over your local Wi-Fi network between your own devices.
+    </div>
+
+    <h2>1. Information We Collect</h2>
+    <p>DropLocal collects <strong>no personal information, analytics, telemetry, crash reports, advertising identifiers, or usage metrics</strong>. There are no user accounts, logins, or cloud servers operated by Xevora Digital connected to the application.</p>
+
+    <h2>2. How Your Files Are Handled</h2>
+    <ul>
+      <li>DropLocal starts a local HTTP server on your Windows PC (default TCP port <code>8080</code>).</li>
+      <li>Files you upload or download travel directly between your devices and your Windows PC over your own local Wi-Fi / LAN router.</li>
+      <li>Uploaded files are saved exclusively to the folder you choose on your Windows PC (by default <code>%USERPROFILE%\Downloads\LocalDrop</code>).</li>
+      <li>No file contents, filenames, IP addresses, or Wi-Fi network names ever leave your local network.</li>
+    </ul>
+
+    <h2>3. Local Network &amp; Wi-Fi Name</h2>
+    <p>The app reads your connected Wi-Fi network name (SSID), frequency band, signal strength, and local IPv4 address solely to display them inside your own local window and generate a QR code for pairing devices on the same network. This information is never transmitted externally.</p>
+
+    <h2>4. Local Logs &amp; Configuration</h2>
+    <p>DropLocal stores two small files locally on your PC inside its application data directory:</p>
+    <ul>
+      <li><code>config.json</code> &mdash; stores your selected save folder path and port.</li>
+      <li><code>uploads.log</code> &mdash; records local transfer results (filename, byte size, success/skip/failure) so you can verify completed transfers.</li>
+    </ul>
+    <p>You can delete or inspect these files anytime.</p>
+
+    <h2>5. Third-Party Services</h2>
+    <p>DropLocal contains no third-party SDKs, trackers, or ad networks. The application includes the open-source <code>qrcode</code> npm package locally to generate QR codes offline.</p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>Because DropLocal does not collect any data from anyone, it complies with children's privacy expectations including COPPA.</p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>If our privacy practices ever change, we will update this page and change the effective date above.</p>
+
+    <h2>8. Contact Us</h2>
+    <p>If you have any questions about this Privacy Policy or DropLocal, please contact:<br />
+      <strong>Xevora Digital</strong><br />
+      Website: <a href="https://xevoradigital.online/" target="_blank" rel="noopener">https://xevoradigital.online/</a><br />
+      Email: <a href="mailto:xevoradigital@gmail.com">xevoradigital@gmail.com</a><br />
+      Developer Instagram: <a href="https://www.instagram.com/swarnim_pratap/" target="_blank" rel="noopener">@swarnim_pratap</a>
+    </p>
+  </main>
+
+  <footer>
+    &copy; 2026 Xevora Digital &nbsp;&middot;&nbsp; <a href="https://droplocal.online/">droplocal.online</a>
+  </footer>
+</body>
+</html>

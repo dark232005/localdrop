@@ -4,7 +4,8 @@ A **free, open-source local Wi-Fi file sharing app for Windows 10/11** by [**Xev
 
 ## Download
 - **Website:** https://droplocal.online/
-- **Direct ZIP (Windows v1.0.0, 596 KB):** https://droplocal.online/downloads/LocalDrop-Windows-v1.0.zip
+- **Windows Installer (`v1.1.0`, 641 KB):** https://droplocal.online/downloads/LocalDrop-Setup-v1.1.0.exe
+- **Portable ZIP (`v1.1.0`, 597 KB):** https://droplocal.online/downloads/LocalDrop-Windows-v1.1.0.zip
 - **GitHub Releases:** https://github.com/dark232005/localdrop/releases
 
 ## Key Features
